@@ -134,8 +134,10 @@ body.notes .note{display:block}
 .hero-meta{margin:18px 0 0;font-size:14.5px;color:var(--steel)}
 .frame{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--brand);isolation:isolate}
 .frame .inner{position:absolute;inset:-7%;}
+.frame .inner img,.media img{width:100%;height:100%;object-fit:cover;display:block}
+.frame{background:#1b1e2c}
 .frame svg.art{position:absolute;inset:0;width:100%;height:100%}
-.frame .tone{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,112,0) 40%,rgba(12,14,31,.55) 100%);z-index:1}
+.frame .tone{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,14,31,0) 55%,rgba(12,14,31,.5) 100%);z-index:1}
 .frame .slotcap{position:absolute;left:18px;top:18px;z-index:2;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 .datachip{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;background:rgba(244,243,239,.97);border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .datachip div+div{border-left:1px solid var(--hair);padding-left:12px}
@@ -156,6 +158,13 @@ body.notes .note{display:block}
 .mrow span{white-space:nowrap}
 .mrow i{font-style:normal;color:var(--brand)}
 
+/* session strip */
+.strip{padding:clamp(64px,8vw,120px) 0 0}
+.strip-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(16px,2vw,28px);align-items:end}
+.strip-q{margin:16px 0 0;font-family:var(--display);font-weight:600;font-size:clamp(30px,2.6vw,42px);line-height:1;text-transform:uppercase;color:var(--ink);max-width:14ch}
+.media{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:#1b1e2c}
+.media.m1{aspect-ratio:1/1}.media.m2{aspect-ratio:4/3.1}
+.media .minner{position:absolute;inset:-6% 0}
 /* evaluation */
 .eval-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,100px);margin-top:clamp(48px,7vw,96px);align-items:start}
 .eval-side{position:sticky;top:120px}
@@ -237,6 +246,13 @@ body.notes .note{display:block}
 .coach li{padding:11px 0;border-bottom:1px solid var(--hair);font-size:15.5px;color:var(--steel)}
 .creds{margin:14px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 
+.lead-coach{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:end;margin-top:clamp(48px,7vw,96px)}
+.ph.has-photo{background:#1b1e2c}
+.ph.has-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.coach.lead h3{font-size:clamp(44px,4.4vw,72px);margin-top:14px}
+.coach .bio{margin:18px 0 0;font-size:18px;color:var(--ink-80);max-width:52ch}
+.cgrid.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,3vw,44px);border-top:1px solid var(--hair)}
+.cgrid.two .coach h3{margin-top:12px}
 /* reviews */
 .reviews{background:var(--white)}
 .rlist{margin-top:clamp(48px,7vw,96px);border-top:1px solid var(--hair)}
@@ -345,6 +361,10 @@ footer a:hover{color:#fff}
   .pf:nth-child(n+3){border-top:1px solid var(--hair)}
   .testing .pin{min-height:0;padding-block:110px 90px}
   .cgrid{grid-template-columns:1fr 1fr}
+  .lead-coach{grid-template-columns:1fr}
+  .lead-coach .ph-wrap{max-width:520px}
+  .strip-grid{grid-template-columns:1fr 1fr}
+  .strip-copy{grid-column:1/-1}
   .card{min-height:0}
   .fgrid{grid-template-columns:1fr 1fr}
 }
@@ -356,7 +376,7 @@ footer a:hover{color:#fff}
   .datachip b{font-size:28px}
   .step{grid-template-columns:44px minmax(0,1fr)}
   .step .t{grid-column:2;padding-top:0;margin-top:-6px}
-  .cgrid{grid-template-columns:1fr}
+  .cgrid,.cgrid.two{grid-template-columns:1fr}
   .rv{grid-template-columns:1fr}
   .rv figcaption{text-align:left}
   .reads{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -424,22 +444,9 @@ footer a:hover{color:#fff}
       <div class="note"><b>New: prices and booking up front</b>The current homepage has no prices, and its Reviews and Results sections are empty. Here, parents see what CAB does, what it costs and how to start on the first screen.</div>
     </div>
     <figure class="frame" id="heroFrame" data-slot="hero-photo" style="margin:0">
-      <div class="inner" id="heroInner">
-        <svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <g fill="none" stroke="#fff">
-            <g stroke-opacity=".16">
-              <path d="M-40 520 L170 170 M60 520 L195 170 M160 520 L220 170 M260 520 L245 170 M360 520 L270 170 M460 520 L295 170"/>
-            </g>
-            <g stroke-opacity=".22">
-              <path d="M-20 470 H420 M10 390 H390 M52 320 H350 M92 262 H312 M126 214 H278"/>
-            </g>
-          </g>
-          <text x="200" y="160" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="150" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2">40</text>
-        </svg>
-      </div>
+      <div class="inner" id="heroInner"><img src="img/hero.jpg" alt="Coach Jacob Cabezudo watching athletes come out of their sprint starts" width="1040" height="1300" fetchpriority="high"></div>
       <div class="tone" aria-hidden="true"></div>
-      <figcaption class="slotcap">Photo slot: athlete sprinting</figcaption>
-      <div class="datachip" aria-label="Sample evaluation readout">
+            <div class="datachip" aria-label="Sample evaluation readout">
         <div><small>10-yd split</small><b class="num"><span data-tick="1.68">1.68</span><em>s</em></b></div>
         <div><small>40-yd dash</small><b class="num"><span data-tick="4.71">4.71</span><em>s</em></b></div>
         <div><small>Top speed</small><b class="num"><span data-tick="19.6" data-d="1">19.6</span><em>mph</em></b></div>
@@ -458,6 +465,18 @@ footer a:hover{color:#fff}
   </div>
 </section>
 <div class="marquee" aria-hidden="true"><div class="mrow" id="mrow"><span>Acceleration</span><i>/</i><span>Top speed</span><i>/</i><span>Change of direction</span><i>/</i><span>Plyometrics</span><i>/</i><span>Footwork</span><i>/</i><span>Sprint mechanics</span><i>/</i><span>Quarterback and receiver</span><i>/</i></div></div>
+
+<!-- SESSIONS -->
+<section class="strip" aria-label="Inside a CAB session">
+  <div class="wrap strip-grid">
+    <div class="strip-copy">
+      <p class="label"><b>Inside a session</b></p>
+      <p class="strip-q">Small groups, real coaching and every rep watched.</p>
+    </div>
+    <figure class="media m1"><div class="minner"><img src="img/session1.jpg" alt="An athlete in a CAB Training shirt starts a drill while Coach Jacob watches" width="730" height="730" loading="lazy"></div></figure>
+    <figure class="media m2"><div class="minner"><img src="img/session2.jpg" alt="Young athletes sprinting across the grass during a CAB session" width="730" height="548" loading="lazy"></div></figure>
+  </div>
+</section>
 
 <!-- EVALUATION -->
 <section class="sec" id="evaluation" aria-labelledby="evTitle">
@@ -648,33 +667,32 @@ footer a:hover{color:#fff}
       </div>
       <p class="lede">A certified strength and speed specialist, a former college receiver and a coach who prepares players for NFL Pro Days.</p>
     </div>
-    <div class="cgrid">
-      <article class="coach" data-rise>
-        <div class="ph-wrap"><div class="ph tilt" data-slot="coach-jacob"><i class="sheen" aria-hidden="true"></i><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".14"><path d="M-20 500 L170 220 M90 500 L200 220 M200 500 L230 220 M310 500 L260 220 M420 500 L290 220"/><path d="M0 430 H400 M30 360 H370 M70 300 H330 M106 255 H294" stroke-opacity=".2"/></g></svg><span class="ini lift" aria-hidden="true">JC</span><span class="cap">Photo slot</span></div></div>
+    <div class="lead-coach">
+      <div class="ph-wrap"><div class="ph tilt has-photo" data-slot="coach-jacob"><i class="sheen" aria-hidden="true"></i><img src="img/jacob.jpg" alt="Coach Jacob Cabezudo in a CAB Training shirt on the field" width="800" height="1000" loading="lazy"></div></div>
+      <div class="coach lead" data-rise>
+        <span class="label"><b>Owner and head trainer</b></span>
         <h3>Jacob Cabezudo, CSCS</h3>
-        <p class="role">Owner and head trainer</p>
+        <p class="bio">Jacob ran track and played running back at Campo Verde High School, studied Sports Business at Arizona State, and started CAB Training in November 2020. He has trained nearly 1,000 athletes since.</p>
         <ul>
-          <li>Ran track and played running back at Campo Verde High School</li>
-          <li>Sports Business degree from Arizona State</li>
-          <li>Founded CAB Training in November 2020</li>
+          <li>Certified Strength and Conditioning Specialist (NSCA)</li>
+          <li>NSPA Certified Speed and Agility Coach</li>
+          <li>Universal Speed Rating certified</li>
         </ul>
-        <p class="creds">CSCS (NSCA) &nbsp;/&nbsp; NSPA Speed and Agility &nbsp;/&nbsp; Universal Speed Rating</p>
-      </article>
+      </div>
+    </div>
+    <div class="cgrid two">
       <article class="coach" data-rise>
-        <div class="ph-wrap"><div class="ph tilt" data-slot="coach-kaipo"><i class="sheen" aria-hidden="true"></i><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".14"><path d="M-20 500 L170 220 M90 500 L200 220 M200 500 L230 220 M310 500 L260 220 M420 500 L290 220"/><path d="M0 430 H400 M30 360 H370 M70 300 H330 M106 255 H294" stroke-opacity=".2"/></g></svg><span class="ini lift" aria-hidden="true">KM</span><span class="cap">Photo slot</span></div></div>
+        <span class="label">Receiver specialist</span>
         <h3>Kaipo Magsayo</h3>
-        <p class="role">Receiver specialist</p>
         <ul>
           <li>Three-time state champion at Chandler High School</li>
           <li>Four years at receiver for Ripon College, first-team all-conference as a senior</li>
-          <li>Runs the receiver program</li>
+          <li>B.S. Exercise Science; runs the receiver program</li>
         </ul>
-        <p class="creds">B.S. Exercise Science</p>
       </article>
       <article class="coach" data-rise>
-        <div class="ph-wrap"><div class="ph tilt" data-slot="coach-rich"><i class="sheen" aria-hidden="true"></i><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".14"><path d="M-20 500 L170 220 M90 500 L200 220 M200 500 L230 220 M310 500 L260 220 M420 500 L290 220"/><path d="M0 430 H400 M30 360 H370 M70 300 H330 M106 255 H294" stroke-opacity=".2"/></g></svg><span class="ini lift" aria-hidden="true">RS</span><span class="cap">Photo slot</span></div></div>
+        <span class="label">Speed coach</span>
         <h3>Rich Stockton</h3>
-        <p class="role">Speed coach</p>
         <ul>
           <li>Former college football player</li>
           <li>Five-plus years training athletes and adults</li>
@@ -787,7 +805,7 @@ footer a:hover{color:#fff}
     </div>
     <div class="fine">
       <span>Website concept for CAB Training, prepared by Rohan. Not affiliated with or published by CAB Training LLC.</span>
-      <span>Programs, prices, staff details and reviews come from cabspeedtraining.com, CoachUp and lessons.com (December 2026). Timing numbers, the report card, evaluation schedule and booking times are samples.</span>
+      <span>Programs, prices, staff details and reviews come from cabspeedtraining.com, CoachUp and lessons.com (December 2026). Photos come from CAB Training. Timing numbers, the report card, evaluation schedule and booking times are samples.</span>
     </div>
   </div>
 </footer>
@@ -936,6 +954,10 @@ gsap.from('.datachip',{y:30,opacity:0,duration:1,ease:'power3.out',delay:1});
 $$('[data-tick]').forEach(s=>{const v=+s.dataset.tick,d=+(s.dataset.d||2),o={v:0};gsap.to(o,{v,duration:1.6,delay:1.05,ease:'power2.out',onUpdate:()=>s.textContent=o.v.toFixed(d)});});
 gsap.to('#heroInner',{yPercent:8,ease:'none',scrollTrigger:{trigger:'#heroFrame',start:'top top+=80',end:'bottom top',scrub:true}});
 
+/* session strip parallax + reveal */
+$$('.media').forEach((m,i)=>{gsap.fromTo(m,{clipPath:'inset(12% 0% 0% 0% round 6px)',opacity:0},{clipPath:'inset(0% 0% 0% 0% round 6px)',opacity:1,duration:1.3,delay:i*.1,ease:'expo.out',clearProps:'clipPath',scrollTrigger:{trigger:m,start:'top 88%'}});
+  gsap.fromTo(m.querySelector('.minner'),{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:m,start:'top bottom',end:'bottom top',scrub:true}});});
+gsap.from('.strip-copy > *',{y:24,opacity:0,duration:.9,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'.strip',start:'top 85%'}});
 /* counters */
 $$('[data-count]').forEach(b=>{const tgt=+b.dataset.count,pre=b.dataset.prefix||'',suf=b.dataset.suffix||'',yr=!!b.dataset.year;const o={v:yr?tgt-12:0};
   const f=v=>pre+(yr?Math.round(v):Math.round(v).toLocaleString('en-US'))+suf;b.textContent=f(o.v);
@@ -948,7 +970,7 @@ ScrollTrigger.create({onUpdate:s=>{mq.timeScale(1+Math.min(Math.abs(s.getVelocit
 /* headings: masked lines */
 $$('.head .display, #bookTitle').forEach(t=>{const sp=SplitText.create(t,{type:'lines',mask:'lines'});gsap.from(sp.lines,{yPercent:105,duration:1.05,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:t,start:'top 86%'}});});
 $$('.head .lede').forEach(l=>gsap.from(l,{y:20,opacity:0,duration:.9,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:l,start:'top 90%'}}));
-ScrollTrigger.batch('.step,.coach,.rv,.qa,.pf',{start:'top 90%',once:true,onEnter:els=>gsap.from(els,{y:30,opacity:0,duration:.85,stagger:.07,ease:'power3.out',clearProps:'transform,opacity'})});
+ScrollTrigger.batch('.step,.coach,.rv,.qa,.pf,.lead-coach .ph-wrap',{start:'top 90%',once:true,onEnter:els=>gsap.from(els,{y:30,opacity:0,duration:.85,stagger:.07,ease:'power3.out',clearProps:'transform,opacity'})});
 gsap.from('.booker',{y:60,opacity:0,duration:1.1,ease:'expo.out',clearProps:'transform',scrollTrigger:{trigger:'.booker',start:'top 90%'}});
 gsap.from('.fbig',{yPercent:30,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.fbig',start:'top 92%'}});
 
